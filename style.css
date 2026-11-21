@@ -1,0 +1,186 @@
+
+*{
+box-sizing: border-box;
+}
+body {
+margin: 0;
+background: #15171e;
+color: #ffffff;
+font-family: Arial, sans-serif;
+}
+#hero {
+width: 100%;
+max-width: 1500px;
+margin: 30px auto;
+padding: 0 20px;
+}
+.karusel {
+position: relative;
+overflow: hidden;
+border-radius: 18px;
+background: #222630;
+}
+.lenta-slaidov {
+display: grid;
+}
+.slaid {
+grid-area: 1 / 1;
+position: relative;
+min-height: 720px;
+padding: 60px;
+display: flex;
+align-items: center;
+opacity: 0;
+visibility: hidden;
+transform: scale(1.03);
+transition: opacity 0.5s ease,
+            transform 0.5s ease,
+            visibility 0.5s;
+}
+.slaid.active {
+opacity: 1;
+visibility: visible;
+transform: scale(1);
+z-index: 1;
+}
+.fon-skyrim {
+background:
+radial-gradient(
+ellipse at 80% 30%,
+#697c91 0%,
+transparent 45%
+),
+linear-gradient(
+110deg,
+#171e2b,
+#394a5b
+);
+}
+.fon-fallout {
+background:
+radial-gradient(
+ellipse at 80% 30%,
+#a56c36 0%,
+transparent 45%
+),
+linear-gradient(
+110deg,
+#292019,
+#59402b
+);
+}
+.fon-starfield {
+background:
+radial-gradient(
+ellipse at 80% 30%,
+#465c91 0%,
+transparent 45%
+),
+linear-gradient(
+110deg,
+#131725,
+#293957
+);
+}
+.slaid::before {
+content: "";
+position: absolute;
+inset: 0;
+background: linear-gradient(
+    90deg,
+    rgba(10, 12, 17, 0.95) 0%,
+    rgba(10, 12, 17, 0.65) 55%,
+    transparent 100%
+);
+}
+.soderzhimoe-bannera {
+position: relative;
+z-index: 2;
+max-width: 600px;
+}
+.metka-igry {
+display: inline-block;
+margin-bottom: 20px;
+padding: 8px 14px;
+background: #e49b36;
+color: #17191f;
+border-radius: 5px;
+font-size: 12px;
+font-weight: bold;
+letter-spacing: 1px;
+}
+.soderzhimoe-bannera h1 {
+margin: 0 0 20px;
+font-size: clamp(32px, 5vw, 54px);
+line-height: 1.1;
+}
+.soderzhimoe-bannera p {
+max-width: 470px;
+margin-bottom: 30px;
+color: #c2c6d0;
+font-size: 17px;
+line-height: 1.6;
+}
+.knopka-bannera {
+display: inline-block;
+padding: 14px 24px;
+background: #e49b36;
+color: #17191f;
+border-radius: 6px;
+text-decoration: none;
+font-weight: bold;
+transition: background 0.2s ease,
+            transform 0.2s ease;
+}
+.knopka-bannera:hover {
+background: #f3b451;
+transform: translateY(-2px);
+}
+.upravlenie-karuselyu {
+position: absolute;
+z-index: 3;
+right: 30px;
+bottom: 25px;
+left: 30px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+/* Индикаторы */
+.indikatory-slaidov {
+display: flex;
+gap: 8px;
+}
+.indikator {
+width: 25px;
+height: 5px;
+border-radius: 5px;
+background: rgba(255, 255, 255, 0.35);
+}
+.indikator.active {
+width: 45px;
+background: #e49b36;
+}
+/* Стрелки */
+.strelochki-karuseli {
+display: flex;
+gap: 10px;
+}
+.strelochki-karuseli button {
+width: 42px;
+height: 42px;
+border: 1px solid rgba(255, 255, 255, 0.3);
+border-radius: 50%;
+
+background: rgba(0, 0, 0, 0.3);
+color: white;
+
+font-size: 20px;
+cursor: pointer;
+
+transition: background 0.2s ease;
+}
+.strelochki-karuseli button:hover {
+background: #e49b36;
+color: #17191f;
+}

@@ -23,7 +23,7 @@ background: #222630;
 .lenta-slaidov {
 display: grid;
 }
-.slaid {
+.slaid {    
 grid-area: 1 / 1;
 position: relative;
 min-height: 720px;
@@ -44,43 +44,21 @@ transform: scale(1);
 z-index: 1;
 }
 .fon-skyrim {
-background:
-radial-gradient(
-ellipse at 80% 30%,
-#697c91 0%,
-transparent 45%
-),
-linear-gradient(
-110deg,
-#171e2b,
-#394a5b
-);
+background-image: url("images/skyrim.jpg");
+background-size: cover;
+background-position: center;
 }
+
 .fon-fallout {
-background:
-radial-gradient(
-ellipse at 80% 30%,
-#a56c36 0%,
-transparent 45%
-),
-linear-gradient(
-110deg,
-#292019,
-#59402b
-);
+background-image: url("images/fallout.jpg");
+background-size: cover;
+background-position: center;
 }
+
 .fon-starfield {
-background:
-radial-gradient(
-ellipse at 80% 30%,
-#465c91 0%,
-transparent 45%
-),
-linear-gradient(
-110deg,
-#131725,
-#293957
-);
+background-image: url("images/starfield.jpg");
+background-size: cover;
+background-position: center;
 }
 .slaid::before {
 content: "";
@@ -155,6 +133,9 @@ width: 25px;
 height: 5px;
 border-radius: 5px;
 background: rgba(255, 255, 255, 0.35);
+border: none;
+padding: 0;
+cursor: pointer;
 }
 .indikator.active {
 width: 45px;

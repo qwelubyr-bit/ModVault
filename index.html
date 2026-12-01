@@ -1,84 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Хранилище модификаций</title>
     <link rel="stylesheet" href="style.css">
-    <script src="index.js" defer></script>
+    <script src="main.js" type="module"></script>
 </head>
 <body>
-    <main>
-<div class="karusel">
-    <div class="lenta-slaidov">
-        <article class="slaid fon-skyrim active">
-            <div class="soderzhimoe-bannera">
-                <span class="metka-igry">
-                    Modded libury
-                </span>
-                <h1>The Elder Scrolls V: Skyrim</h1>
-                <p>
-                    Открой новые возможности легендарного
-                    приключения с помощью модификаций.
-                </p>
-                <a href="#mod-library" class="knopka-bannera">
-                    Смотреть библиотеку
-                </a>
-            </div>
-        </article>
-        <article class="slaid fon-fallout">
-            <div class="soderzhimoe-bannera">
-                <span class="metka-igry">
-                    FEATURED GAME
-                </span>
-                <h1>Fallout 4</h1>
-                <p>
-                    Измени Пустошь и создай собственное
-                    приключение после ядерной войны.
-                </p>
-                <a href="#mod-library" class="knopka-bannera">
-                    Смотреть библиотеку
-                </a>
-            </div>
-        </article>
-        <article class="slaid fon-starfield">
-            <div class="soderzhimoe-bannera">
-                <span class="metka-igry">
-                    FEATURED GAME
-                </span>
-                <h1>Starfield</h1>
-                <p>
-                    Исследуй космос и расширяй границы
-                    своего приключения.
-                </p>
-                <a href="#mod-library" class="knopka-bannera">
-                    Смотреть библиотеку
-                </a>
-            </div>
-        </article>
+    <header class="header">
+
+    <div class="header__left">
+        <a href="index.html" class="header__logo-link">
+            <img src="images/logo.jpg" alt="Логотип" class="header__logo">
+            <span class="header__title">ModStore</span>
+        </a>
     </div>
-    <div class="upravlenie-karuselyu">
-        <div class="indikatory-slaidov">
-            <button class="indikator active" type="button" aria-label="Слайд Skyrim"></button>
-            <button class="indikator" type="button" aria-label="Слайд Fallout 4"></button>
-             <button class="indikator" type="button" aria-label="Слайд Starfield"></button>
-        </div>
-        <div class="strelochki-karuseli">
-            <button
-                id="prev-slide"
-                type="button"
-                aria-label="Предыдущий слайд">
-                &#8592;
-            </button>
-            <button
-                id="next-slide"
-                type="button"
-                aria-label="Следующий слайд">
-                &#8594;
-            </button>
-        </div>
-    </div>
+
+    <<div class="header__search">
+    <input type="text" id="search-input" class="header__search-input" placeholder="Поиск модов..." autocomplete="off">
+    <button id="search-btn" class="header__search-btn">Найти</button>
+    <div id="search-suggestions" class="search-suggestions"></div>
 </div>
-</main>
+    
+    </header>
+    <main>
+        <section class="hero">
+            <div class="carousel">
+                <div class="slide active">
+                    <img src="images/fallout.jpg" alt="Fallout 4">
+                    <div class="slide-caption">Fallout 4</div>
+                </div>
+                <div class="slide">
+                    <img src="images/skyrim.jpg" alt="Skyrim">
+                    <div class="slide-caption">Skyrim special edition</div>
+                </div>
+                <div class="slide">
+                    <img src="images/starfield.jpg" alt="Starfield">
+                    <div class="slide-caption">Starfield</div>
+                </div>
+                <button id="prev-slide" class="carousel-btn carousel-btn--prev" aria-label="Назад">‹</button>
+                <button id="next-slide" class="carousel-btn carousel-btn--next" aria-label="Вперёд">›</button>
+                
+                <div class="carousel-indicators">
+                    <button class="indicator active" aria-label="Слайд 1"></button>
+                    <button class="indicator" aria-label="Слайд 2"></button>
+                    <button class="indicator" aria-label="Слайд 3"></button>
+                </div>
+            </div>
+        </section>
+
+<section class="catalog">
+    <h2 class="catalog__title">Выберите игру</h2>
+    <div class="games-grid" id="games-grid"></div>
+</section>
+
+<section class="catalog">
+    <h2 class="catalog__title">Последние моды</h2>
+    <div class="catalog__grid" id="latest-mods-grid"></div>
+</section>
+    </main>
 </body>
 </html>

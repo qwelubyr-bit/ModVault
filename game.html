@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моды для игры</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" type="module" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header__left">
+            <a href="index.html" class="header__logo-link">
+                <img src="images/logo.jpg" alt="Логотип" class="header__logo">
+                <span class="header__title">ModStore</span>
+            </a>
+        </div>
+        <div class="header__search">
+            <input type="text" class="header__search-input" placeholder="Поиск на главной...">
+            <a href="index.html" class="header__search-btn" style="text-decoration: none; display: flex; align-items: center;">Найти</a>
+        </div>
+    </header>
+
+    <main class="catalog">
+        <a href="index.html" class="back-btn">← Назад на главную</a>
+        
+        <h1 class="catalog__title" id="game-page-title">Загрузка...</h1>
+        
+        <div class="catalog__grid" id="game-mods-grid"></div>
+    </main>
+</body>
+</html>

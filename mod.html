@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Страница мода</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="mod.js" type="module" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header__left">
+            <a href="index.html" class="header__logo-link">
+                <img src="images/logo.jpg" alt="Логотип" class="header__logo">
+                <span class="header__title">ModStore</span>
+            </a>
+        </div>
+        <div class="header__search">
+            <input type="text" id="search-input" class="header__search-input" placeholder="Поиск модов...">
+            <button id="search-btn" class="header__search-btn">Найти</button>
+        </div>
+    </header>
+
+    <main class="mod-page">
+        <a href="index.html" class="back-btn">← Назад в каталог</a>
+        
+        <div class="mod-details">
+            <div class="mod-gallery">
+                <img id="main-image" class="mod-gallery__main" src="" alt="Обложка мода">
+                <div id="thumbs-container" class="mod-gallery__thumbs"></div>
+            </div>
+            <div class="mod-details__info">
+                <h1 id="mod-title"></h1>
+                
+                <p class="mod-details__meta">Игра: <span id="mod-game"></span></p>
+                <p class="mod-details__meta">Автор: <span id="mod-author"></span></p>
+                <p class="mod-details__meta">Категория: <span id="mod-category"></span></p>
+                
+                <p id="mod-description" class="mod-details__desc"></p>
+                
+                <a href="#" id="download-link" class="download-btn" target="_blank">Скачать мод</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

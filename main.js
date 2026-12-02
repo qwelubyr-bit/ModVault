@@ -76,30 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-
-    const latestModsGrid = document.querySelector("#latest-mods-grid");
-    
-    if (latestModsGrid) {
-        const latestMods = modsData.slice(0, 4); 
-        
-        latestMods.forEach(mod => {
-            const card = document.createElement("a");
-            card.className = "mod-card";
-            card.href = `mod.html?id=${mod.id}`;
-            
-            card.innerHTML = `
-                <img src="${mod.images[0]}" alt="${mod.title}">
-                <div class="mod-card__content">
-                    <h3>${mod.title}</h3>
-                    <p>Игра: ${mod.game}</p>
-                    <span class="mod-card__category">${mod.category}</span>
-                </div>
-            `;
-            latestModsGrid.appendChild(card);
-        });
-    }
-
-
+ 
     const searchInput = document.querySelector("#search-input");
     const suggestionsBox = document.querySelector("#search-suggestions");
 

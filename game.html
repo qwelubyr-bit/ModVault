@@ -15,18 +15,33 @@
                 <span class="header__title">ModStore</span>
             </a>
         </div>
+        
         <div class="header__search">
-            <input type="text" class="header__search-input" placeholder="Поиск на главной...">
-            <a href="index.html" class="header__search-btn" style="text-decoration: none; display: flex; align-items: center;">Найти</a>
+            <input type="text" id="search-input" class="header__search-input" placeholder="Поиск модов..." autocomplete="off">
+            <button id="search-btn" class="header__search-btn">Найти</button>
+            <div id="search-suggestions" class="search-suggestions"></div>
         </div>
     </header>
 
     <main class="catalog">
         <a href="index.html" class="back-btn">← Назад на главную</a>
         
-        <h1 class="catalog__title" id="game-page-title">Загрузка...</h1>
+        <h1 class="catalog__title" id="game-page-title" style="font-size: 32px; margin-bottom: 40px;">Загрузка...</h1>
         
-        <div class="catalog__grid" id="game-mods-grid"></div>
+        <section class="mods-section">
+            <h2 class="catalog__title">В тренде</h2>
+            <div class="catalog__grid" id="trending-mods-grid"></div>
+        </section>
+
+        <section class="mods-section">
+            <h2 class="catalog__title">Популярное</h2>
+            <div class="catalog__grid" id="popular-mods-grid"></div>
+        </section>
+
+        <section class="mods-section">
+            <h2 class="catalog__title">Последние моды</h2>
+            <div class="catalog__grid" id="latest-mods-grid"></div>
+        </section>
     </main>
 </body>
 </html>

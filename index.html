@@ -3,27 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Хранилище модификаций</title>
+    <title>CheckPoint</title>
     <link rel="stylesheet" href="style.css">
     <script src="main.js" type="module"></script>
 </head>
 <body>
     <header class="header">
-
-    <div class="header__left">
-        <a href="index.html" class="header__logo-link">
-            <img src="images/logo.jpg" alt="Логотип" class="header__logo">
-            <span class="header__title">ModStore</span>
-        </a>
-    </div>
-
-    <<div class="header__search">
-    <input type="text" id="search-input" class="header__search-input" placeholder="Поиск модов..." autocomplete="off">
-    <button id="search-btn" class="header__search-btn">Найти</button>
-    <div id="search-suggestions" class="search-suggestions"></div>
-</div>
-    
+        <div class="header__left">
+            <a href="index.html" class="header__logo-link">
+                <img src="images/logo.jpg" alt="Логотип" class="header__logo">
+                <span class="header__title">CheckPoint</span>
+            </a>
+        </div>
+        <div class="header__search">
+            <input type="text" id="search-input" class="header__search-input" placeholder="Поиск модов..." autocomplete="off">
+            <button id="search-btn" class="header__search-btn">Найти</button>
+            <div id="search-suggestions" class="search-suggestions"></div>
+        </div>
     </header>
+    
     <main>
         <section class="hero">
             <div class="carousel">
@@ -50,15 +48,10 @@
             </div>
         </section>
 
-<section class="catalog">
-    <h2 class="catalog__title">Выберите игру</h2>
-    <div class="games-grid" id="games-grid"></div>
-</section>
-
-<section class="catalog">
-    <h2 class="catalog__title">Последние моды</h2>
-    <div class="catalog__grid" id="latest-mods-grid"></div>
-</section>
+        <section class="catalog">
+            <h2 class="catalog__title">Выберите игру</h2>
+            <div class="games-grid" id="games-grid"></div>
+        </section>
     </main>
 </body>
 </html>

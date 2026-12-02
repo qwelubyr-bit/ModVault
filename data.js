@@ -3,18 +3,21 @@ export const gamesData = [
         id: "fallout4",
         title: "Fallout 4",
         image: "images/fallout.jpg", 
+        bgImage: "images/bg-fallout.jpg", 
         description: "Выживание в постъядерном Бостоне."
     },
     {
         id: "skyrim",
         title: "Skyrim",
         image: "images/skyrim.jpg",
+        bgImage: "images/bg-skyrim.jpg", 
         description: "Приключения Довакина в землях Скайрима."
     },
     {
         id: "starfield",
         title: "Starfield",
         image: "images/starfield.jpg",
+        bgImage: "images/bg-starfield.jpg", 
         description: "Космическая одиссея от Bethesda."
     }
 ];
@@ -32,7 +35,10 @@ export const modsData = [
         ],
         description: "Большая сборка, преображающая каждый аспект ванильной игры. Широкая модульность.",
         author: "iDeadSea",
-        downloadLink: "https://gamer-mods.ru/load/fallout_4/gotovye_sborki_modov/sborka_fallout_dream_fo4_horizon_ss2/305-1-0-19086"
+        downloadLink: "https://gamer-mods.ru/load/fallout_4/gotovye_sborki_modov/sborka_fallout_dream_fo4_horizon_ss2/305-1-0-19086",
+        downloads: 125000,       
+        isTrending: true,        
+        dateAdded: "2023-10-15"  
     },
     {
         id: "skyrim-bruma",
@@ -46,7 +52,10 @@ export const modsData = [
         ],
         description: "Один из самых известных и масштабных модов. Это не просто набор квестов, а целое новое приключение.",
         author: "Beyond Skyrim Team",
-        downloadLink:"https://www.nexusmods.com/skyrimspecialedition/mods/36898"
+        downloadLink:"https://www.nexusmods.com/skyrimspecialedition/mods/36898",
+        downloads: 45000,
+        isTrending: false,
+        dateAdded: "2023-09-20"
     },
     {
         id: "starfield-orbital",
@@ -60,7 +69,10 @@ export const modsData = [
         ],
         description: "Добавляет уникальные крейсеры и флагманы на орбиты стратегически важных планет и станций.",
         author: "k©קaso√®",
-        downloadLink:"https://www.nexusmods.com/starfield/mods/17343"
+        downloadLink:"https://www.nexusmods.com/starfield/mods/17343",
+        downloads: 8500,
+        isTrending: true,
+        dateAdded: "2023-11-01"
     },
     {
         id: "skyrim-202x",
@@ -74,7 +86,10 @@ export const modsData = [
         ],
         description: "Текстуры высокого разрешения с поддержкой параллакса для максимальной детализации.",
         author: "Mod Author",
-        downloadLink:"https://www.nexusmods.com/skyrimspecialedition/mods/2347"
+        downloadLink:"https://www.nexusmods.com/skyrimspecialedition/mods/2347",
+        downloads: 32000,
+        isTrending: false,
+        dateAdded: "2023-11-05"
     },
     {
         id: "fallout-m4",
@@ -88,6 +103,9 @@ export const modsData = [
         ],
         description: "Добавляет в игру детализированную модель винтовки M4 с возможностью кастомизации.",
         author: "Expansive",
-        downloadLink:"https://www.nexusmods.com/fallout4/mods/87264?tab=description"
-    }
+        downloadLink:"https://www.nexusmods.com/fallout4/mods/87264?tab=description",
+        downloads: 67000,
+        isTrending: true,
+        dateAdded: "2023-10-28"
+    },
 ];

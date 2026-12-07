@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>О проекте — CheckPoint</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+    <script src="../JavaScript/header.js" type="module"></script>
+</head>
+<body class="about-page">
+   
+    <video autoplay loop muted playsinline class="space-background">
+        <source src="../Assets/space_bg.mp4" type="video/mp4">
+    </video>
+
+    <header class="header">
+    <div class="header__left">
+        <a href="../index.html" class="header__logo-link">
+            <img src="../Assets/images/logo.jpg" alt="Логотип" class="header__logo">
+            <span class="header__title">CheckPoint</span>
+        </a>
+    </div>
+    
+    <div class="header__search">
+        <input type="text" id="search-input" class="header__search-input" placeholder="Поиск модов..." autocomplete="off">
+        <button id="search-btn" class="header__search-btn">Найти</button>
+        <div id="search-suggestions" class="search-suggestions"></div>
+    </div>
+
+    <div class="header__right">
+        <div class="user-widget" id="user-widget">
+            <img src="" alt="Аватар" class="user-widget__avatar" id="header-avatar">
+            <span class="user-widget__nickname" id="header-nickname">LOADING...</span>
+            <button class="burger-btn" id="burger-btn" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        
+        <div class="header-dropdown" id="header-dropdown">
+            <a href="profile.html" class="dropdown-item">Профиль</a>
+        </div>
+    </div>
+</header>
+
+    <main class="about-container">
+        <a href="../index.html" class="back-btn">← Назад на главную</a>
+
+        <div class="credits-wrapper">
+            <div class="credits-header">
+                <h1 class="credits-main-title">ABOUT THE PROJECT</h1>
+                <p class="credits-subtitle">PROJECT ARCHIVE // 001</p>
+            </div>
+
+            <div class="credits-section">
+                <p class="credits-number">01 — INTRODUCTION</p>
+                <h2 class="credits-heading">О ПРОЕКТЕ</h2>
+                <p class="credits-text">
+                    CheckPoint — каталог игровых модификаций, созданный для удобного поиска и знакомства с пользовательским контентом для любимых игр.
+                </p>
+            </div>
+
+            <div class="credits-divider"></div>
+
+            <div class="credits-section">
+                <p class="credits-number">02 — OBJECTIVE</p>
+                <h2 class="credits-heading">НАША ЦЕЛЬ</h2>
+                <p class="credits-text">
+                    Объединить модификации в одном месте, сделать навигацию понятной, а поиск нужного контента удобным.
+                </p>
+            </div>
+
+            <div class="credits-divider"></div>
+
+            <div class="credits-section">
+                <p class="credits-number">03 — DEVELOPMENT</p>
+                <h2 class="credits-heading">РАЗРАБОТКА</h2>
+                <p class="credits-subtext">DESIGNED & DEVELOPED WITH</p>
+                <p class="credits-tech">HTML / CSS / JAVASCRIPT</p>
+            </div>
+
+            <div class="credits-divider"></div>
+
+            <div class="credits-outro">
+                <p class="credits-number">END OF TRANSMISSION</p>
+                
+                <div class="the-end-container">
+                    <div class="the-end-bars"></div>
+                    <span class="the-end-text" data-text="THE END">THE END</span>
+                </div>
+                
+                <p class="credits-thanks">THANK YOU FOR PLAYING</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

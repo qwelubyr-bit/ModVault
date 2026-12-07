@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Профиль — CheckPoint</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+    <script src="../JavaScript/profile.js" type="module" defer></script>
+</head>
+<body class="profile-page">
+    <header class="header">
+        <div class="header__left">
+            <a href="../index.html" class="header__logo-link">
+                <img src="../Assets/images/logo.jpg" alt="Логотип" class="header__logo">
+                <span class="header__title">CheckPoint</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="profile-wrapper">
+        <section class="profile-panel inventory-panel">
+            <h2 class="panel-title">INVENTORY</h2>
+            <div class="inventory-grid" id="inventory-grid">
+            </div>
+            <div class="inventory-footer">GRID 8×8</div>
+        </section>
+
+        <section class="profile-panel user-panel">
+            <h2 class="panel-title">USER DATA</h2>
+            <div class="user-avatar-container">
+                <img src="../Assets/images/avatar-placeholder.jpg" alt="Аватар" id="user-avatar" class="user-avatar">
+            </div>
+            <h1 class="user-nickname" id="user-nickname">LOADING...</h1>
+            <p class="user-role" id="user-role">MEMBER</p>
+            
+            <div class="panel-divider"></div>
+            
+            <div class="user-stats">
+                <div class="stat-item">
+                    <span class="stat-label">FAVORITES</span>
+                    <span class="stat-value" id="stat-favorites">0</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="profile-panel menu-panel">
+            <h2 class="panel-title">MENU</h2>
+            <nav class="profile-menu">
+                <button class="menu-btn" id="btn-edit">EDIT</button>
+                <button class="menu-btn" id="btn-favorites">FAVORITES</button>
+                <div class="menu-divider"></div>
+                <a href="../index.html" class="menu-btn back-btn-menu">BACK TO MAIN</a>
+            </nav>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-content" id="modal-content">
+            <button class="modal-close" id="modal-close">×</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+</body>
+</html>

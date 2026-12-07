@@ -2,22 +2,25 @@ export const gamesData = [
     {
         id: "fallout4",
         title: "Fallout 4",
-        image: "images/fallout.jpg", 
-        bgImage: "images/bg-fallout.jpg", 
+        image: "Assets/images/fallout.jpg", 
+        bgImage: "Assets/images/bg-fallout.jpg", 
+        descBg: "Assets/images/desc-bg-fallout4.jpg", // НОВАЯ КАРТИНКА ДЛЯ ФОНА ОПИСАНИЯ
         description: "Выживание в постъядерном Бостоне."
     },
     {
         id: "skyrim",
         title: "Skyrim",
-        image: "images/skyrim.jpg",
-        bgImage: "images/bg-skyrim.jpg", 
+        image: "Assets/images/skyrim.jpg",
+        bgImage: "Assets/images/bg-skyrim.jpg", 
+        descBg: "Assets/images/desc-bg-skyrim.jpg", // НОВАЯ
         description: "Приключения Довакина в землях Скайрима."
     },
     {
         id: "starfield",
         title: "Starfield",
-        image: "images/starfield.jpg",
-        bgImage: "images/bg-starfield.jpg", 
+        image: "Assets/images/starfield.jpg",
+        bgImage: "Assets/images/bg-starfield.jpg", 
+        descBg: "Assets/images/desc-bg-starfield.jpg", // НОВАЯ
         description: "Космическая одиссея от Bethesda."
     }
 ];
@@ -29,9 +32,9 @@ export const modsData = [
         game: "Fallout 4",
         category: "Сборка",
         images: [
-            "images/fallout-dream.jpg",
-            "images/fallout-dream1.jpg",
-            "images/fallout-dream2.jpg"
+            "Assets/images/fallout-dream.jpg",
+            "Assets/images/fallout-dream1.jpg",
+            "Assets/images/fallout-dream2.jpg"
         ],
         description: "Большая сборка, преображающая каждый аспект ванильной игры. Широкая модульность.",
         author: "iDeadSea",
@@ -46,9 +49,9 @@ export const modsData = [
         game: "Skyrim",
         category: "Квесты",
         images: [
-            "images/skyrim-bruma.jpg",
-            "images/skyrim-bruma1.jpg",
-            "images/skyrim-bruma2.jpg"
+            "Assets/images/skyrim-bruma.jpg",
+            "Assets/images/skyrim-bruma1.jpg",
+            "Assets/images/skyrim-bruma2.jpg"
         ],
         description: "Один из самых известных и масштабных модов. Это не просто набор квестов, а целое новое приключение.",
         author: "Beyond Skyrim Team",
@@ -63,9 +66,9 @@ export const modsData = [
         game: "Starfield",
         category: "Корабли",
         images: [
-            "images/starfield-orbital.jpg",
-            "images/starfield-orbital1.jpg",
-            "images/starfield-orbital2.jpg"
+            "Assets/images/starfield-orbital.jpg",
+            "Assets/images/starfield-orbital1.jpg",
+            "Assets/images/starfield-orbital2.jpg"
         ],
         description: "Добавляет уникальные крейсеры и флагманы на орбиты стратегически важных планет и станций.",
         author: "k©קaso√®",
@@ -80,9 +83,9 @@ export const modsData = [
         game: "Skyrim",
         category: "Графика",
         images: [
-            "images/skyrim-202x.jpg",
-            "images/skyrim-202x1.jpg",
-            "images/skyrim-202x2.jpg"
+            "Assets/images/skyrim-202x.jpg",
+            "Assets/images/skyrim-202x1.jpg",
+            "Assets/images/skyrim-202x2.jpg"
         ],
         description: "Текстуры высокого разрешения с поддержкой параллакса для максимальной детализации.",
         author: "Mod Author",
@@ -97,9 +100,9 @@ export const modsData = [
         game: "Fallout 4",
         category: "Оружие",
         images: [
-            "images/fallout-m4.jpg",
-            "images/fallout-m41.jpg",
-            "images/fallout-m42.jpg"
+            "Assets/images/fallout-m4.jpg",
+            "Assets/images/fallout-m41.jpg",
+            "Assets/images/fallout-m42.jpg"
         ],
         description: "Добавляет в игру детализированную модель винтовки M4 с возможностью кастомизации.",
         author: "Expansive",
@@ -109,3 +112,14 @@ export const modsData = [
         dateAdded: "2023-10-28"
     },
 ];
+
+export const userData = {
+    nickname: "USER_001",
+    role: "MEMBER",
+    avatar: "Assets/images/avatar-placeholder.jpg", 
+    description: "Любитель модов и выживания в пустошах.",
+    favoritesCount: 12,
+    downloadsCount: 48,
+    favorites: ["fallout-dream", "skyrim-bruma"], 
+    inventory: [] 
+};

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Моды для игры</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+    <script src="../JavaScript/game.js" type="module" defer></script>
+    <script src="../JavaScript/header.js" type="module"></script>
+</head>
+<body>
+<header class="header">
+    <div class="header__left">
+        <a href="../index.html" class="header__logo-link">
+            <img src="../Assets/images/logo.jpg" alt="Логотип" class="header__logo">
+            <span class="header__title">CheckPoint</span>
+        </a>
+    </div>
+    
+    <div class="header__search">
+        <input type="text" id="search-input" class="header__search-input" placeholder="Поиск модов..." autocomplete="off">
+        <button id="search-btn" class="header__search-btn">Найти</button>
+        <div id="search-suggestions" class="search-suggestions"></div>
+    </div>
+
+    <div class="header__right">
+        <div class="user-widget" id="user-widget">
+            <img src="" alt="Аватар" class="user-widget__avatar" id="header-avatar">
+            <span class="user-widget__nickname" id="header-nickname">LOADING...</span>
+            <button class="burger-btn" id="burger-btn" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        
+        <div class="header-dropdown" id="header-dropdown">
+            <a href="profile.html" class="dropdown-item">Профиль</a>
+            <a href="about.html" class="dropdown-item">О проекте</a>
+        </div>
+    </div>
+</header>
+
+    <main class="game-terminal-wrapper">
+        <div class="terminal-top-bar">
+            <div class="terminal-brand">MODVAULT <span class="dim">// GAME DATABASE</span></div>
+            <div class="terminal-status">SYSTEM ONLINE <span class="status-dot"></span></div>
+        </div>
+
+        <div class="terminal-breadcrumbs">
+            <a href="../index.html" class="breadcrumb-link">HOME</a>
+            <span class="breadcrumb-sep">></span>
+            <a href="../index.html#catalog" class="breadcrumb-link">GAMES</a>
+            <span class="breadcrumb-sep">></span>
+             <span id="breadcrumb-title" class="highlight">LOADING...</span>
+        </div>
+
+        <div class="game-hero-container">
+            <div class="game-hero-left" id="hero-bg-img"></div>
+            
+            <div class="game-hero-right">
+                <h1 class="hero-title" id="game-page-title">LOADING...</h1>
+                <p class="hero-subtitle" id="game-desc">...</p>
+                
+                <div class="hero-stats-table">
+                    <div class="stat-row"><span class="stat-label">MODIFICATIONS:</span> <span class="stat-value" id="game-mod-count">0</span></div>
+                    <div class="stat-row"><span class="stat-label">CATEGORY:</span> <span class="stat-value">RPG</span></div>
+                    <div class="stat-row"><span class="stat-label">PLATFORM:</span> <span class="stat-value">PC</span></div>
+                    <div class="stat-row"><span class="stat-label">STATUS:</span> <span class="stat-value status-available">AVAILABLE</span></div>
+                </div>
+                
+                <div class="hero-desc-box" id="game-long-desc">
+                    <p class="desc-text">Explore the wasteland, rebuild your story, and survive in a world destroyed by war.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mods-terminal-section">
+            <div class="mods-list-column">
+                <div class="mods-list-header">MODIFICATIONS</div>
+                <div class="mods-list-scroll" id="mods-list-container">
+                </div>
+                <div class="mods-slider-controls">
+                    <button id="mod-nav-up" class="terminal-nav-btn">▲</button>
+                    <button id="mod-nav-down" class="terminal-nav-btn">▼</button>
+                </div>
+            </div>
+
+            <div class="mod-details-column">
+                <div class="mod-details-image-wrapper">
+                    <img id="mod-display-image" src="" alt="Mod Image">
+                </div>
+                <div class="mod-details-text">
+                    <h3>ABOUT THIS MOD:</h3>
+                    <p id="mod-display-desc">...</p>
+                    <p class="mod-meta">AUTHOR: <span id="mod-display-author"></span></p>
+                    <p class="mod-meta">VERSION: 1.0</p>
+                    
+                    <a href="#" id="go-to-mod-btn" class="view-mod-btn">VIEW FULL MOD ➔</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="terminal-footer">
+            <div class="footer-info">PAGE <span id="current-page-num">1</span> / <span id="total-pages-num">1</span></div>
+        </div>
+    </main>
+</body>
+</html>

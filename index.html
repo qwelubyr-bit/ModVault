@@ -3,57 +3,112 @@
 <head>
     <meta charset="UTF-8">
     <title>CheckPoint</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="main.js" type="module"></script>
+    <link rel="stylesheet" href="CSS/style.css">
+    <script src="JavaScript/main.js" type="module"></script>
+    <script src="JavaScript/header.js" type="module"></script>
 </head>
 <body>
-    <header class="header">
-        <div class="header__left">
-            <a href="index.html" class="header__logo-link">
-                <img src="images/logo.jpg" alt="Логотип" class="header__logo">
-                <span class="header__title">CheckPoint</span>
-            </a>
+<header class="header">
+    <div class="header__left">
+        <a href="index.html" class="header__logo-link">
+            <img src="Assets/images/logo.jpg" alt="Логотип" class="header__logo">
+            <span class="header__title">CheckPoint</span>
+        </a>
+    </div>
+    
+    <div class="header__search">
+        <input type="text" id="search-input" class="header__search-input" placeholder="Поиск модов..." autocomplete="off">
+        <button id="search-btn" class="header__search-btn">Найти</button>
+        <div id="search-suggestions" class="search-suggestions"></div>
+    </div>
+    <div class="header__right">
+        <div class="user-widget" id="user-widget">
+            <img src="" alt="Аватар" class="user-widget__avatar" id="header-avatar">
+            <span class="user-widget__nickname" id="header-nickname">LOADING...</span>
+            <button class="burger-btn" id="burger-btn" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
         </div>
-        <div class="header__search">
-            <input type="text" id="search-input" class="header__search-input" placeholder="Поиск модов..." autocomplete="off">
-            <button id="search-btn" class="header__search-btn">Найти</button>
-            <div id="search-suggestions" class="search-suggestions"></div>
+        
+        <div class="header-dropdown" id="header-dropdown">
+            <a href="Pages/profile.html" class="dropdown-item">Профиль</a>
+            <a href="Pages/about.html" class="dropdown-item">О проекте</a>
         </div>
-    </header>
+    </div>
+</header>
     
     <main>
-        <section class="hero">
-            <div class="carousel">
-                <div class="slide active">
-                    <img src="images/fallout.jpg" alt="Fallout 4">
-                    <div class="slide-caption">Fallout 4</div>
+                <section class="hero-dashboard">
+            <div class="hero-dashboard__top">
+                <span class="hero-counter" id="hero-counter">01 / 03</span>
+            </div>
+            
+            <div class="hero-slider-viewport">
+                <div class="hero-slider-track" id="hero-slider-track">
+                    <!-- Слайды будут сгенерированы через JS -->
                 </div>
-                <div class="slide">
-                    <img src="images/skyrim.jpg" alt="Skyrim">
-                    <div class="slide-caption">Skyrim special edition</div>
-                </div>
-                <div class="slide">
-                    <img src="images/starfield.jpg" alt="Starfield">
-                    <div class="slide-caption">Starfield</div>
-                </div>
-                <button id="prev-slide" class="carousel-btn carousel-btn--prev" aria-label="Назад">‹</button>
-                <button id="next-slide" class="carousel-btn carousel-btn--next" aria-label="Вперёд">›</button>
+            </div>
+
+            <div class="hero-dashboard__bottom">
+                <span>SELECT GAME</span>
+            </div>
+
+            <div class="hero-controls">
+                <button id="hero-prev" class="hero-arrow">‹</button>
                 
-                <div class="carousel-indicators">
-                    <button class="indicator active" aria-label="Слайд 1"></button>
-                    <button class="indicator" aria-label="Слайд 2"></button>
-                    <button class="indicator" aria-label="Слайд 3"></button>
+                <div class="hero-pagination" id="hero-pagination">
+                    <!-- Полоски пагинации будут сгенерированы через JS -->
                 </div>
+                
+                <button id="hero-next" class="hero-arrow">›</button>
+            </div>
+
+            <div class="hero-controls-labels">
+                <span>L1 // PREVIOUS</span>
+                <span>R1 // NEXT</span>
             </div>
         </section>
 
-        <section class="catalog">
-            <h2 class="catalog__title">Выберите игру</h2>
-            <div class="games-grid" id="games-grid"></div>
-        </section>
+<section class="catalog" id="catalog">
+    <div class="catalog-dashboard">
+        <!-- Шапка терминала -->
+        <div class="catalog-dashboard__top">
+            <span class="catalog-dashboard__brand">CHECKPOINT // GAME SELECT</span>
+            <span class="catalog-dashboard__status" id="games-count">01 / 03</span>
+        </div>
+        
+        <!-- НОВЫЙ ВЕРТИКАЛЬНЫЙ СЛАЙДЕР -->
+        <div class="v-slider-wrapper">
+            
+            <!-- Левая колонка: Кнопки навигации -->
+            <div class="v-slider-nav">
+                <button id="slide-up" class="nav-btn" aria-label="Вверх"></button>
+                <div class="v-slider-indicator"></div>
+                <button id="slide-down" class="nav-btn" aria-label="Вниз"></button>
+            </div>
+
+            <!-- Центральная колонка: Окно со слайдами -->
+            <div class="v-slider-viewport">
+                <div class="v-slider-track" id="games-slider-track">
+                    <!-- JS сгенерирует карточки -->
+                </div>
+            </div>
+
+            <!-- Правая колонка: Кнопка START -->
+            <div class="v-slider-action">
+                <a href="#" id="start-game-btn" class="start-btn">START</a>
+            </div>
+        </div>
+        
+        <!-- Подвал слайдера -->
+        <div class="v-slider-footer">
+            <span>▲ SELECT GAME • ENTER TO START</span>
+        </div>
+    </div>
+</section>
 
         <section class="features-image-section">
-            <img src="images/features-banner.jpg" alt="Преимущества Checkpoint" class="features-image">
+            <img src="Assets/images/features-banner.jpg" alt="Преимущества Checkpoint" class="features-image">
         </section>
     </main>
 
@@ -61,7 +116,7 @@
         <div class="footer__content">
             <div class="footer__column">
                 <a href="index.html" class="footer__logo-link">
-                    <img src="images/logo.jpg" alt="Логотип" class="footer__logo">
+                    <img src="Assets/images/logo.jpg" alt="Логотип" class="footer__logo">
                     <span class="footer__title">Checkpoint</span>
                 </a>
                 <p class="footer__desc">
@@ -69,24 +124,20 @@
                 </p>
             </div>
 
-            <div class="footer__column">
-                <h3 class="footer__heading">Навигация</h3>
-                <ul class="footer__list">
-                    <li><a href="index.html">Главная</a></li>
-                    <li><a href="#">Каталог игр</a></li>
-                    <li><a href="#">Популярные моды</a></li>
-                    <li><a href="#">FAQ</a></li>
-                </ul>
-            </div>
+<div class="footer__column">
+    <h3 class="footer__heading">Навигация</h3>
+    <ul class="footer__list">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="index.html#catalog">Каталог игр</a></li>
+    </ul>
+</div>
 
-            <div class="footer__column">
-                <h3 class="footer__heading">Информация</h3>
-                <ul class="footer__list">
-                    <li><a href="#">О проекте</a></li>
-                    <li><a href="#">Правила сообщества</a></li>
-                    <li><a href="#">Помощь</a></li>
-                    <li><a href="#">Связаться с нами</a></li>
-                </ul>
+<div class="footer__column">
+    <h3 class="footer__heading">Информация</h3>
+    <ul class="footer__list">
+        <li><a href="Pages/about.html">О проекте</a></li>
+    </ul>
+</div>
             </div>
         </div>
     </footer>

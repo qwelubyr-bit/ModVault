@@ -1,86 +1,129 @@
 import { modsData, gamesData } from './data.js';
 
 document.addEventListener("DOMContentLoaded", function() {
-
     const urlParams = new URLSearchParams(window.location.search);
     const gameId = urlParams.get('id');
 
     const currentGame = gamesData.find(function(g) {
         return g.id === gameId;
     });
-    
+
     const titleElement = document.getElementById("game-page-title");
 
     if (!currentGame) {
         titleElement.textContent = "Игра не найдена";
-        return; 
+        return;
     }
 
     titleElement.textContent = "Моды для " + currentGame.title;
     document.title = "Моды для " + currentGame.title;
-    
-    document.documentElement.style.setProperty('--current-game-bg', `url('${currentGame.bgImage}')`);
+    document.documentElement.style.setProperty('--current-game-bg', "url('" + currentGame.bgImage + "')");
 
     const gameMods = modsData.filter(function(mod) {
         return mod.game === currentGame.title;
     });
 
+    const categoriesList = document.getElementById("categories-list");
+    const categories = ["Все"];
+    
+    gameMods.forEach(function(mod) {
+        if (categories.indexOf(mod.category) === -1) {
+            categories.push(mod.category);
+        }
+    });
+
+    categories.forEach(function(cat) {
+        const li = document.createElement("li");
+        li.className = "sidebar__item";
+        li.textContent = cat;
+        categoriesList.appendChild(li);
+    });
+
     const trendingMods = gameMods.filter(function(mod) {
         return mod.isTrending === true;
     });
-    
-    const popularMods = [...gameMods].sort(function(a, b) {
+
+    const popularMods = gameMods.slice().sort(function(a, b) {
         return b.downloads - a.downloads;
     });
-    
-    const latestMods = [...gameMods].sort(function(a, b) {
+
+    const latestMods = gameMods.slice().sort(function(a, b) {
         return new Date(b.dateAdded) - new Date(a.dateAdded);
     });
 
-    function createModCard(mod) {
+    function createModListItem(mod) {
         const card = document.createElement("a");
-        card.className = "mod-card";
-        card.href = `mod.html?id=${mod.id}`;
+        card.className = "mod-list__item";
+        card.href = "mod.html?id=" + mod.id;
         
-        card.innerHTML = `
-            <img src="${mod.images[0]}" alt="${mod.title}">
-            <div class="mod-card__content">
-                <h3>${mod.title}</h3>
-                <p>Игра: ${mod.game}</p>
-                <span class="mod-card__category">${mod.category}</span>
-            </div>
-        `;
+        const imgWrapper = document.createElement("div");
+        imgWrapper.className = "mod-list__image-wrapper";
+        const img = document.createElement("img");
+        img.src = mod.images[0];
+        img.alt = mod.title;
+        imgWrapper.appendChild(img);
+
+        const info = document.createElement("div");
+        info.className = "mod-list__info";
+
+        const title = document.createElement("h3");
+        title.className = "mod-list__title";
+        title.textContent = mod.title;
+
+        const desc = document.createElement("p");
+        desc.className = "mod-list__desc";
+        desc.textContent = mod.description;
+
+        const meta = document.createElement("div");
+        meta.className = "mod-list__meta";
+
+        const author = document.createElement("span");
+        author.className = "mod-list__author";
+        author.textContent = "Автор: " + mod.author;
+
+        const category = document.createElement("span");
+        category.className = "mod-list__category";
+        category.textContent = mod.category;
+
+        const downloads = document.createElement("span");
+        downloads.className = "mod-list__downloads";
+        downloads.textContent = "⬇ " + mod.downloads.toLocaleString();
+
+        meta.appendChild(author);
+        meta.appendChild(category);
+        meta.appendChild(downloads);
+
+        info.appendChild(title);
+        info.appendChild(desc);
+        info.appendChild(meta);
+
+        card.appendChild(imgWrapper);
+        card.appendChild(info);
+
         return card;
     }
 
-    // 7. Отрисовка секций
-    const trendingGrid = document.getElementById("trending-mods-grid");
-    const popularGrid = document.getElementById("popular-mods-grid");
-    const latestGrid = document.getElementById("latest-mods-grid");
-
-    if (trendingMods.length > 0) {
-        trendingMods.forEach(function(mod) {
-            trendingGrid.appendChild(createModCard(mod));
-        });
-    } else {
-        trendingGrid.innerHTML = "<p style='color: #9daac1;'>Пока нет трендовых модов.</p>";
+    function renderList(data, containerId, limit) {
+        const container = document.getElementById(containerId);
+        if (data.length > 0) {
+            let itemsToRender = data;
+            if (limit) {
+                itemsToRender = data.slice(0, limit);
+            }
+            itemsToRender.forEach(function(mod) {
+                container.appendChild(createModListItem(mod));
+            });
+        } else {
+            const p = document.createElement("p");
+            p.className = "empty-message";
+            p.textContent = "Пока нет модов.";
+            container.appendChild(p);
+        }
     }
 
-    if (popularMods.length > 0) {
-        popularMods.slice(0, 4).forEach(function(mod) {
-            popularGrid.appendChild(createModCard(mod));
-        });
-    } else {
-        popularGrid.innerHTML = "<p style='color: #9daac1;'>Пока нет популярных модов.</p>";
-    }
-
-    if (latestMods.length > 0) {
-        latestMods.slice(0, 4).forEach(function(mod) {
-            latestGrid.appendChild(createModCard(mod));
-        });
-    } else {
-        latestGrid.innerHTML = "<p style='color: #9daac1;'>Пока нет новых модов.</p>";
-    }
+    renderList(trendingMods, "trending-mods-list");
+    renderList(popularMods, "popular-mods-list", 3);
+    renderList(latestMods, "latest-mods-list", 3);
 
     const searchInput = document.querySelector("#search-input");
     const suggestionsBox = document.querySelector("#search-suggestions");
@@ -105,12 +148,22 @@ document.addEventListener("DOMContentLoaded", function() {
                     matchingGames.forEach(function(game) {
                         const item = document.createElement("div");
                         item.className = "suggestion-item";
-                        item.innerHTML = `
-                            <img src="${game.image}" alt="">
-                            <span><strong>[Игра]</strong> ${game.title}</span>
-                        `;
+                        
+                        const img = document.createElement("img");
+                        img.src = game.image;
+                        img.alt = "";
+                        
+                        const span = document.createElement("span");
+                        const strong = document.createElement("strong");
+                        strong.textContent = "[Игра] ";
+                        span.appendChild(strong);
+                        span.appendChild(document.createTextNode(game.title));
+                        
+                        item.appendChild(img);
+                        item.appendChild(span);
+                        
                         item.addEventListener("click", function() {
-                            window.location.href = `game.html?id=${game.id}`;
+                            window.location.href = "game.html?id=" + game.id;
                         });
                         suggestionsBox.appendChild(item);
                     });
@@ -118,12 +171,19 @@ document.addEventListener("DOMContentLoaded", function() {
                     matchingMods.forEach(function(mod) {
                         const item = document.createElement("div");
                         item.className = "suggestion-item";
-                        item.innerHTML = `
-                            <img src="${mod.images[0]}" alt="">
-                            <span>[Мод] ${mod.title}</span>
-                        `;
+                        
+                        const img = document.createElement("img");
+                        img.src = mod.images[0];
+                        img.alt = "";
+                        
+                        const span = document.createElement("span");
+                        span.textContent = "[Мод] " + mod.title;
+                        
+                        item.appendChild(img);
+                        item.appendChild(span);
+                        
                         item.addEventListener("click", function() {
-                            window.location.href = `mod.html?id=${mod.id}`;
+                            window.location.href = "mod.html?id=" + mod.id;
                         });
                         suggestionsBox.appendChild(item);
                     });

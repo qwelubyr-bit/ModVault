@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", function() {
         document.getElementById("mod-author").textContent = currentMod.author;
         document.getElementById("mod-category").textContent = currentMod.category;
         document.getElementById("mod-description").textContent = currentMod.description;
+        document.getElementById("mod-downloads").textContent = currentMod.downloads.toLocaleString();
         
         document.getElementById("download-link").href = currentMod.downloadLink;
 
@@ -35,12 +36,10 @@ document.addEventListener("DOMContentLoaded", function() {
 
             thumbImg.addEventListener("click", function() {
                 mainImage.src = imgSrc;
-                
                 const allThumbs = document.querySelectorAll(".mod-gallery__thumb");
                 allThumbs.forEach(function(t) {
                     t.classList.remove("active");
                 });
-                
                 thumbImg.classList.add("active");
             });
 
@@ -48,11 +47,23 @@ document.addEventListener("DOMContentLoaded", function() {
         });
 
     } else {
-        document.querySelector(".mod-page").innerHTML = `
-            <h1 style="text-align:center; margin-top:50px; color:white;">Мод не найден 😢</h1>
-            <div style="text-align:center; margin-top:20px;">
-                <a href="index.html" class="back-btn">Вернуться в каталог</a>
-            </div>
-        `;
+        const container = document.querySelector(".mod-page-container");
+        container.innerHTML = "";
+        
+        const errorTitle = document.createElement("h1");
+        errorTitle.className = "error-title";
+        errorTitle.textContent = "Мод не найден 😢";
+        
+        const errorAction = document.createElement("div");
+        errorAction.className = "error-action";
+        
+        const backLink = document.createElement("a");
+        backLink.href = "index.html";
+        backLink.className = "back-btn";
+        backLink.textContent = "Вернуться в каталог";
+        
+        errorAction.appendChild(backLink);
+        container.appendChild(errorTitle);
+        container.appendChild(errorAction);
     }
 });

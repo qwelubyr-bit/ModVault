@@ -2,7 +2,6 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Моды для игры</title>
     <link rel="stylesheet" href="style.css">
     <script src="game.js" type="module" defer></script>
@@ -15,7 +14,6 @@
                 <span class="header__title">ModStore</span>
             </a>
         </div>
-        
         <div class="header__search">
             <input type="text" id="search-input" class="header__search-input" placeholder="Поиск модов..." autocomplete="off">
             <button id="search-btn" class="header__search-btn">Найти</button>
@@ -24,24 +22,31 @@
     </header>
 
     <main class="catalog">
-        <a href="index.html" class="back-btn">← Назад на главную</a>
-        
-        <h1 class="catalog__title" id="game-page-title" style="font-size: 32px; margin-bottom: 40px;">Загрузка...</h1>
-        
-        <section class="mods-section">
-            <h2 class="catalog__title">В тренде</h2>
-            <div class="catalog__grid" id="trending-mods-grid"></div>
-        </section>
+        <a href="index.html" class="back-btn">← Назад на главную</a> 
+        <h2 id="game-page-title" class="catalog__title"></h2>   
+        <div class="game-layout">
+            <aside class="sidebar">
+                <h3 class="sidebar__title">Категории</h3>
+                <ul class="sidebar__list" id="categories-list"></ul>
+            </aside>
 
-        <section class="mods-section">
-            <h2 class="catalog__title">Популярное</h2>
-            <div class="catalog__grid" id="popular-mods-grid"></div>
-        </section>
+            <div class="game-content">
+                <section class="mods-section">
+                    <h2 class="section-title">В тренде</h2>
+                    <div class="mod-list" id="trending-mods-list"></div>
+                </section>
 
-        <section class="mods-section">
-            <h2 class="catalog__title">Последние моды</h2>
-            <div class="catalog__grid" id="latest-mods-grid"></div>
-        </section>
+                <section class="mods-section">
+                    <h2 class="section-title">Популярное</h2>
+                    <div class="mod-list" id="popular-mods-list"></div>
+                </section>
+
+                <section class="mods-section">
+                    <h2 class="section-title">Последние моды</h2>
+                    <div class="mod-list" id="latest-mods-list"></div>
+                </section>
+            </div>
+        </div>
     </main>
 </body>
 </html>
